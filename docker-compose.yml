@@ -1,41 +1,47 @@
-
 services:
   database:
     image: postgres:15-alpine
     container_name: bankapp-database
     environment:
-      - POSTGRES_USER=mikky_banker
-      - POSTGRES_PASSWORD=TechcrushSecurePass123
-      - POSTGRES_DB=bank_ledger
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
     volumes:
       - pg-data:/var/lib/postgresql/data
+    networks:
+      - private-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     restart: unless-stopped
 
   backend:
     build: ./backend
     container_name: bankapp-backend
-    volumes:
-      - ./backend:/usr/src/app
-      - /usr/src/app/node_modules
-    restart: unless-stopped
-    depends_on:
-      - database
     environment:
-      - DB_HOST=database
-      - DB_USER=mikky_banker
-      - DB_PASSWORD=TechcrushSecurePass123
-      - DB_NAME=bank_ledger
-      - DB_PORT=5432
+      DB_HOST: database
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      DB_PORT: 5432
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - public-net
+      - private-net
+    restart: unless-stopped
 
   frontend:
     build: ./frontend
     container_name: bankapp-frontend
-    volumes:
-      - ./frontend:/usr/src/app
-      - /usr/src/app/node_modules
-    restart: unless-stopped
     depends_on:
       - backend
+    networks:
+      - public-net
+    restart: unless-stopped
 
   nginx-proxy:
     image: nginx:alpine
@@ -44,11 +50,19 @@ services:
       - "80:80"
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-    restart: unless-stopped
     depends_on:
       - frontend
       - backend
+    networks:
+      - public-net
+    restart: unless-stopped
 
 volumes:
   pg-data:
 
+networks:
+  public-net:
+    driver: bridge
+  private-net:
+    driver: bridge
+    internal: true
