@@ -29,7 +29,7 @@ jobs:
         run: sleep 20
 
       - name: Check who is aive
-        run: docker compose up
+        run: docker ps  --format "table {{.Names}}\t{{.Status}}"
 
       - name: Check backend can talk to database
         run: docker exec bankapp-backend ping -c 2 database
