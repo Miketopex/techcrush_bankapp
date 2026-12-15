@@ -1,0 +1,35 @@
+name: Bank App Docker Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Take my code
+        uses: actions/checkout@v4
+
+      - name: Create env file for robot
+        run: |
+         cp .env.example .env || echo
+"DB_USER=bankuser" >> .env
+
+      - name: Start the party
+        run: docker compose up -d --build
+
+      - name: Wait for pots to wake up
+        run: sleep 20
+
+      - name: Check who is aive
+        run: docker compose up
+
+      - name: Check backend can talk to database
+        run: docker exec bankapp-backend ping -c 2 database
+
+      - name: Close the party
+        run: docker compose down
