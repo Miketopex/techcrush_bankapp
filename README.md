@@ -1,4 +1,7 @@
 
+[![Bank App Docker Test](https://github.com/Miketopex/TechCrush_BankApp/actions/workflows/docker-test.yml/badge.svg)](https://github.com/Miketopex/TechCrush_BankApp/actions/workflows/docker-test.yml)
+
+
 # Techcrush Bank App
 
 A secure, decoupled, three-tier transactional banking application orchestrating an interactive user interface, an API core engine, and a relational database managed dynamically behind an ingress gateway proxy.
