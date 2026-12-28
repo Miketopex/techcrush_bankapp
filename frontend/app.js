@@ -44,7 +44,7 @@ app.get('/', (req, res) => {
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Initial Deposit ($)</label>
+                        <label>Initial Deposit (₦)</label>
                         <input type="number" id="balance" placeholder="500.00" min="0" step="0.01" required />
                     </div>
                     <button type="submit">Open Bank Account</button>
@@ -68,7 +68,7 @@ app.get('/', (req, res) => {
                         <input type="number" id="to_id" placeholder="e.g. 1" required />
                     </div>
                     <div class="form-group">
-                        <label>Transfer Amount ($)</label>
+                        <label>Transfer Amount (₦)</label>
                         <input type="number" id="amount" placeholder="150.00" min="0.01" step="0.01" required />
                     </div>
                     <button type="submit" style="background: #28a745;">Execute Secure Transfer</button>
@@ -99,7 +99,7 @@ app.get('/', (req, res) => {
                                 <div class="account-item">
                                     <span><strong>ID: \${u.id}</strong> - \${u.fullname} (\${u.account_type})</span>
                                     <div style="display: flex; gap: 10px; align-items: center;">
-                                        <strong>$\${parseFloat(u.balance).toFixed(2)}</strong>
+                                        <strong>₦\${parseFloat(u.balance).toFixed(2)}</strong>
                                         <button class="btn-danger" onclick="deleteAccount(\${u.id})">Close</button>
                                     </div>
                                 </div>

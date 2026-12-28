@@ -27,7 +27,7 @@ app.get('/api/status', async (req, res) => {
     } catch (err) {
         dbStatus = "Error Connecting ❌";
     }
-    res.json({ message: `Online ✅ (Secure Financial Core Active). Database: \${dbStatus}` });
+    res.json({ message: `Online ✅ (Secure Financial Core Active). Database: ${dbStatus}` });
 });
 
 // Route 2: Get Accounts
