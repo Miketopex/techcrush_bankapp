@@ -26,7 +26,10 @@ spec:
         - name: DB_USER
           value: "mikky_banker"
         - name: DB_PASSWORD
-          value: "TechcrushStrongPass2020!"
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: DB_PASSWORD
         - name: DB_NAME
           value: "bank_ledger"
         - name: DB_PORT

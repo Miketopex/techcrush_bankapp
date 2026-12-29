@@ -24,7 +24,10 @@ spec:
         - name: POSTGRES_USER
           value: "mikky_banker"
         - name: POSTGRES_PASSWORD
-          value: "TechcrushStrongPass2026!"
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: POSTGRES_PASSWORD
         - name: POSTGRES_DB
           value: "bank_ledger"
         resources: {}
