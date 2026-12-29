@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: postgres-deployment
+  name: postgres-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres-deployment
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: postgres-deployment
+    spec:
+      containers:
+      - image: postgres:15-alpine
+        name: postgres
+        ports:
+        - containerPort: 5432
+        env:
+        - name: POSTGRES_USER
+          value: "mikky_banker"
+        - name: POSTGRES_PASSWORD
+          value: "TechcrushStrongPass2026!"
+        - name: POSTGRES_DB
+          value: "bank_ledger"
+        resources: {}
+status: {}

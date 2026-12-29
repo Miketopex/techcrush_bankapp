@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: frontend-deploymment
+  name: frontend-deploymment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend-deploymment
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: frontend-deploymment
+    spec:
+      containers:
+      - image: bankapp-frontend:latest
+        imagePullPolicy: Never
+        name: frontend-deployment
+        ports:
+        - containerPort: 3000
+        resources: {}
+status: {}
