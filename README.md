@@ -1,10 +1,11 @@
 
-[![Bank App Docker Test](https://github.com/Miketopex/TechCrush_BankApp/actions/workflows/docker-test.yml/badge.svg)](https://github.com/Miketopex/TechCrush_BankApp/actions/workflows/docker-test.yml)
+[![Bank App Docker Test](https://github.com/Miketopex/Mikky_BankApp/actions/workflows/docker-test.yml/badge.svg)](https://github.com/Miketopex/Mikky_BankApp/actions/workflows/docker-test.yml)
 
 
-# Techcrush Bank App
+# Mikky Bank App
 
-A secure, decoupled, three-tier transactional banking application orchestrating an interactive user interface, an API core engine, and a relational database managed dynamically behind an ingress gateway proxy.
+A banking app where you can create accounts, deposit, withdraw, transfer, and see transaction history.  
+Built during my TechCrush training. Now maintained as my personal project
 
 ## System Architecture
 
